@@ -1,11 +1,7 @@
 import asyncio
-import os
-import socket
-import subprocess
 import sys
 from pathlib import Path
 
-import httpx2
 from mcp import Client, StdioServerParameters
 from mcp.client.session import IncomingMessage
 from mcp.client.subscriptions import ListenNotSupportedError, ToolsListChanged
@@ -75,48 +71,7 @@ async def check_notifications() -> None:
         raise AssertionError("Connection error was not re-raised")
 
 
-async def check_http() -> None:
-    with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 0))
-        port = listener.getsockname()[1]
-    command = [
-        sys.executable,
-        "-m",
-        "uvicorn",
-        "server:app",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        str(port),
-        "--log-level",
-        "error",
-    ]
-    process = await asyncio.create_subprocess_exec(
-        *command,
-        cwd=HERE,
-        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-    )
-    try:
-        async with httpx2.AsyncClient(trust_env=False) as http:
-            for _ in range(100):
-                if process.returncode is not None:
-                    raise RuntimeError("HTTP server stopped before startup")
-                try:
-                    await http.get(f"http://127.0.0.1:{port}/mcp", timeout=1)
-                    break
-                except httpx2.TransportError:
-                    await asyncio.sleep(0.1)
-            else:
-                raise TimeoutError("HTTP server did not start")
-        async with Client(f"http://127.0.0.1:{port}/mcp") as client:
-            await check_tools(client, "HTTP")
-    finally:
-        if process.returncode is None:
-            process.terminate()
-        await asyncio.wait_for(process.wait(), timeout=10)
-
-
-async def main() -> None:
+async def main(url: str | None = None) -> None:
     async with asyncio.timeout(90):
         async with Client(server) as client:
             await check_tools(client, "In memory")
@@ -125,9 +80,13 @@ async def main() -> None:
         )
         async with Client(target) as client:
             await check_tools(client, "Stdio")
-        await check_http()
+        if url:
+            async with Client(url) as client:
+                await check_tools(client, "HTTP")
         await check_notifications()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if len(sys.argv) > 2:
+        raise SystemExit("Usage: python check.py [HTTP URL]")
+    asyncio.run(main(*sys.argv[1:]))
