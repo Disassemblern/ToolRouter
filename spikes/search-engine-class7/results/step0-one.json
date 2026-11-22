@@ -1,0 +1,50 @@
+{
+    "query": {
+        "id": "q01",
+        "query": "Open an issue in the GitHub repo acme/web saying the login button does nothing.",
+        "expected": "github__issue_write"
+    },
+    "status": 200,
+    "ms": 293.3,
+    "new_connection": true,
+    "retry_after": null,
+    "reply": {
+        "model": "jev-1.14.0",
+        "answers": {
+            "server": {
+                "type": "choice",
+                "choice": "github",
+                "confidence": 1.0,
+                "probabilities": {
+                    "git": 0.0,
+                    "filesystem": 0.0,
+                    "github": 1.0,
+                    "none_of_these": 0.0
+                }
+            }
+        },
+        "usage": {
+            "input_tokens": 551,
+            "output_tokens": 48
+        }
+    },
+    "problems": [],
+    "request": {
+        "model": "jev-1.14.0",
+        "state": {
+            "task": "Open an issue in the GitHub repo acme/web saying the login button does nothing."
+        },
+        "questions": {
+            "server": {
+                "type": "choice",
+                "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                "criteria": {
+                    "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                    "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                    "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                    "none_of_these": "No listed service can do this task."
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{"id": "q01", "query": "Open an issue in the GitHub repo acme/web saying the login button does nothing.", "expected": "github__issue_write"}
+{"id": "q02", "query": "Open a pull request on GitHub in acme/web to merge the fix-login branch into main.", "expected": "github__create_pull_request"}
+{"id": "q03", "query": "Commit my staged changes in the local repository at /work/web with the message 'Fix login button'.", "expected": "git__git_commit"}
+{"id": "q04", "query": "Find out the size, permissions and last modified time of /work/notes/todo.txt.", "expected": "filesystem__get_file_info"}
+{"id": "q05", "query": "Show the last 5 commits of the local repository at /work/web.", "expected": "git__git_log"}
+{"id": "q06", "query": "Create a branch called release-1.2 in the GitHub repo acme/web.", "expected": "github__create_branch"}
+{"id": "q07", "query": "Show me the README.md file from the GitHub repo acme/web.", "expected": "github__get_file_contents"}
+{"id": "q08", "query": "Find every file named config.yaml under the local folder /work/projects.", "expected": "filesystem__search_files"}
+{"id": "q09", "query": "Show the full nested folder structure of /work/web, including all subfolders.", "expected": "filesystem__directory_tree"}
+{"id": "q10", "query": "In /work/web/settings.ini, replace the line 'debug=true' with 'debug=false' and leave the rest of the file as it is.", "expected": "filesystem__edit_file"}

@@ -1,0 +1,1410 @@
+{
+    "request_file": "spikes/search-engine-class7/results/q01-two-stage-request.json",
+    "runs": [
+        {
+            "run": 1,
+            "ms": 263.9,
+            "status": 200,
+            "new_connection": true,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 2,
+            "ms": 168.6,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 3,
+            "ms": 159.8,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 4,
+            "ms": 186.2,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 5,
+            "ms": 185.4,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 6,
+            "ms": 176.5,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 7,
+            "ms": 167.5,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 8,
+            "ms": 220.2,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 9,
+            "ms": 254.9,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 10,
+            "ms": 206.0,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 11,
+            "ms": 155.1,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 12,
+            "ms": 203.6,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 0.99,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.01,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 0.99
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 13,
+            "ms": 209.8,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 14,
+            "ms": 162.9,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 15,
+            "ms": 183.0,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 16,
+            "ms": 182.8,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 17,
+            "ms": 163.8,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 18,
+            "ms": 270.9,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 19,
+            "ms": 169.6,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 0.99,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.01,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 0.99
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        },
+        {
+            "run": 20,
+            "ms": 193.6,
+            "status": 200,
+            "new_connection": false,
+            "retry_after": null,
+            "problems": [],
+            "top": "github__issue_write",
+            "top_score": 1.0,
+            "input_tokens": 1594,
+            "answers": {
+                "server": {
+                    "type": "choice",
+                    "choice": "github",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git": 0.0,
+                        "filesystem": 0.0,
+                        "github": 1.0,
+                        "none_of_these": 0.0
+                    }
+                },
+                "tools_git": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "git_status": 0.0,
+                        "git_diff": 0.0,
+                        "git_log": 0.0,
+                        "git_commit": 0.0,
+                        "git_create_branch": 0.0,
+                        "git_show": 0.0,
+                        "git_branch": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_filesystem": {
+                    "type": "choice",
+                    "choice": "none_of_these",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "read_text_file": 0.0,
+                        "write_file": 0.0,
+                        "edit_file": 0.0,
+                        "list_directory": 0.0,
+                        "directory_tree": 0.0,
+                        "search_files": 0.0,
+                        "get_file_info": 0.0,
+                        "none_of_these": 1.0
+                    }
+                },
+                "tools_github": {
+                    "type": "choice",
+                    "choice": "issue_write",
+                    "confidence": 1.0,
+                    "probabilities": {
+                        "issue_write": 1.0,
+                        "list_issues": 0.0,
+                        "create_pull_request": 0.0,
+                        "get_file_contents": 0.0,
+                        "create_branch": 0.0,
+                        "list_commits": 0.0,
+                        "search_code": 0.0,
+                        "none_of_these": 0.0
+                    }
+                }
+            }
+        }
+    ],
+    "summary": {
+        "all_runs": {
+            "p50": 184.2,
+            "p95": 264.2,
+            "min": 155.1,
+            "max": 270.9
+        },
+        "warm_connection_runs": {
+            "p50": 183.0,
+            "p95": 256.5,
+            "min": 155.1,
+            "max": 270.9
+        },
+        "new_connection_ms": [
+            263.9
+        ],
+        "failed_runs": 0,
+        "http_429": 0,
+        "distinct_top_answers": [
+            [
+                "github__issue_write",
+                1.0
+            ]
+        ]
+    }
+}

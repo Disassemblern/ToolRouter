@@ -1,0 +1,1622 @@
+[
+    {
+        "query": {
+            "id": "q01",
+            "query": "Open an issue in the GitHub repo acme/web saying the login button does nothing.",
+            "expected": "github__issue_write"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 316.7,
+            "new_connection": true,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "github",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 1.0,
+                            "filesystem": 0.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.99,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.01,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.99
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "issue_write",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.0,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 1.0,
+                            "none_of_these": 0.0
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1594,
+                    "output_tokens": 310
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Open an issue in the GitHub repo acme/web saying the login button does nothing."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "github__issue_write",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q02",
+            "query": "Open a pull request on GitHub in acme/web to merge the fix-login branch into main.",
+            "expected": "github__create_pull_request"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 166.0,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "github",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 1.0,
+                            "filesystem": 0.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "create_pull_request",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.0,
+                            "create_pull_request": 1.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1596,
+                    "output_tokens": 311
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Open a pull request on GitHub in acme/web to merge the fix-login branch into main."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "github__create_pull_request",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q03",
+            "query": "Commit my staged changes in the local repository at /work/web with the message 'Fix login button'.",
+            "expected": "git__git_commit"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 175.2,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "git",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 0.0,
+                            "git": 1.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "git_commit",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 1.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.0,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1596,
+                    "output_tokens": 310
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Commit my staged changes in the local repository at /work/web with the message 'Fix login button'."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "git__git_commit",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_create_branch",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q04",
+            "query": "Find out the size, permissions and last modified time of /work/notes/todo.txt.",
+            "expected": "filesystem__get_file_info"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 164.1,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "filesystem",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 1.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.99,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.01,
+                            "none_of_these": 0.99
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "get_file_info",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 1.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.89,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.1,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.9
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1595,
+                    "output_tokens": 311
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Find out the size, permissions and last modified time of /work/notes/todo.txt."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "filesystem__get_file_info",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q05",
+            "query": "Show the last 5 commits of the local repository at /work/web.",
+            "expected": "git__git_log"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 184.5,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "git",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 0.0,
+                            "git": 1.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "git_log",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 1.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.99,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.01,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.99
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.53,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.41,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.0,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.59
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1591,
+                    "output_tokens": 310
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Show the last 5 commits of the local repository at /work/web."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "git__git_log",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ],
+                [
+                    "git__git_create_branch",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q06",
+            "query": "Create a branch called release-1.2 in the GitHub repo acme/web.",
+            "expected": "github__create_branch"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 196.5,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "github",
+                        "confidence": 0.93,
+                        "probabilities": {
+                            "github": 0.95,
+                            "filesystem": 0.0,
+                            "git": 0.05,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "git_create_branch",
+                        "confidence": 0.9,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.91,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.09
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 1.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "create_branch",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 1.0,
+                            "get_file_contents": 0.0,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1594,
+                    "output_tokens": 309
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Create a branch called release-1.2 in the GitHub repo acme/web."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "github__create_branch",
+                    0.95
+                ],
+                [
+                    "git__git_create_branch",
+                    0.045500000000000006
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q07",
+            "query": "Show me the README.md file from the GitHub repo acme/web.",
+            "expected": "github__get_file_contents"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 171.3,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "github",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 1.0,
+                            "filesystem": 0.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "git_show",
+                        "confidence": 0.86,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.88,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.12
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "read_text_file",
+                        "confidence": 0.44,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.02,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.01,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.51,
+                            "none_of_these": 0.46
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "get_file_contents",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 1.0,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1591,
+                    "output_tokens": 308
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Show me the README.md file from the GitHub repo acme/web."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "github__get_file_contents",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q08",
+            "query": "Find every file named config.yaml under the local folder /work/projects.",
+            "expected": "filesystem__search_files"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 159.8,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "filesystem",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 1.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.95,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.03,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.01,
+                            "none_of_these": 0.96
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "search_files",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 1.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "search_code",
+                        "confidence": 0.36,
+                        "probabilities": {
+                            "search_code": 0.44,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.16,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.4
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1590,
+                    "output_tokens": 308
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Find every file named config.yaml under the local folder /work/projects."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "filesystem__search_files",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q09",
+            "query": "Show the full nested folder structure of /work/web, including all subfolders.",
+            "expected": "filesystem__directory_tree"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 170.1,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "filesystem",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 1.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.47,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.46,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.0,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.54
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "directory_tree",
+                        "confidence": 0.98,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.98,
+                            "list_directory": 0.02,
+                            "edit_file": 0.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "get_file_contents",
+                        "confidence": 0.68,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.72,
+                            "create_pull_request": 0.0,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.28
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1593,
+                    "output_tokens": 309
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "Show the full nested folder structure of /work/web, including all subfolders."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "filesystem__directory_tree",
+                    0.98
+                ],
+                [
+                    "filesystem__list_directory",
+                    0.02
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    },
+    {
+        "query": {
+            "id": "q10",
+            "query": "In /work/web/settings.ini, replace the line 'debug=true' with 'debug=false' and leave the rest of the file as it is.",
+            "expected": "filesystem__edit_file"
+        },
+        "reversed": {
+            "status": 200,
+            "ms": 168.7,
+            "new_connection": false,
+            "retry_after": null,
+            "reply": {
+                "model": "jev-1.14.0",
+                "answers": {
+                    "server": {
+                        "type": "choice",
+                        "choice": "filesystem",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "github": 0.0,
+                            "filesystem": 1.0,
+                            "git": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.91,
+                        "probabilities": {
+                            "git_branch": 0.0,
+                            "git_show": 0.0,
+                            "git_create_branch": 0.0,
+                            "git_commit": 0.08,
+                            "git_log": 0.0,
+                            "git_diff": 0.0,
+                            "git_status": 0.0,
+                            "none_of_these": 0.92
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "choice": "edit_file",
+                        "confidence": 1.0,
+                        "probabilities": {
+                            "get_file_info": 0.0,
+                            "search_files": 0.0,
+                            "directory_tree": 0.0,
+                            "list_directory": 0.0,
+                            "edit_file": 1.0,
+                            "write_file": 0.0,
+                            "read_text_file": 0.0,
+                            "none_of_these": 0.0
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "choice": "none_of_these",
+                        "confidence": 0.81,
+                        "probabilities": {
+                            "search_code": 0.0,
+                            "list_commits": 0.0,
+                            "create_branch": 0.0,
+                            "get_file_contents": 0.14,
+                            "create_pull_request": 0.03,
+                            "list_issues": 0.0,
+                            "issue_write": 0.0,
+                            "none_of_these": 0.83
+                        }
+                    }
+                },
+                "usage": {
+                    "input_tokens": 1606,
+                    "output_tokens": 310
+                }
+            },
+            "problems": [],
+            "request": {
+                "model": "jev-1.14.0",
+                "state": {
+                    "task": "In /work/web/settings.ini, replace the line 'debug=true' with 'debug=false' and leave the rest of the file as it is."
+                },
+                "questions": {
+                    "server": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. Which service should do the task?",
+                        "criteria": {
+                            "github": "The GitHub MCP Server connects AI tools directly to GitHub's platform. Tools: issue_write, list_issues, create_pull_request, get_file_contents, create_branch, list_commits, search_code.",
+                            "filesystem": "Node.js server implementing Model Context Protocol (MCP) for filesystem operations. Tools: read_text_file, write_file, edit_file, list_directory, directory_tree, search_files, get_file_info.",
+                            "git": "A Model Context Protocol server for Git repository interaction and automation. Tools: git_status, git_diff, git_log, git_commit, git_create_branch, git_show, git_branch.",
+                            "none_of_these": "No listed service can do this task."
+                        }
+                    },
+                    "tools_git": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the git service does it, which of its tools should be used?",
+                        "criteria": {
+                            "git_branch": "List Git branches Inputs: repo_path, branch_type, contains, not_contains.",
+                            "git_show": "Shows the contents of a commit, or of a file or directory at a revision Inputs: repo_path, revision.",
+                            "git_create_branch": "Creates a new branch Inputs: repo_path, branch_name, base_branch.",
+                            "git_commit": "Records changes to the repository Inputs: repo_path, message.",
+                            "git_log": "Shows the commit logs with optional date filtering Inputs: repo_path, max_count, start_timestamp, end_timestamp.",
+                            "git_diff": "Shows differences between branches or commits, or across a revision range Inputs: repo_path, target, context_lines.",
+                            "git_status": "Shows the working tree status Inputs: repo_path.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_filesystem": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the filesystem service does it, which of its tools should be used?",
+                        "criteria": {
+                            "get_file_info": "Get detailed file/directory metadata Inputs: path.",
+                            "search_files": "Recursively find files/directories by name (a glob over their paths), not by content: it never reads or searches inside files Inputs: path, pattern, excludePatterns.",
+                            "directory_tree": "Get recursive JSON tree structure of directory contents Inputs: path, excludePatterns, depth.",
+                            "list_directory": "List directory contents with [FILE] or [DIR] prefixes Inputs: path.",
+                            "edit_file": "Make selective edits using advanced pattern matching and formatting Inputs: path, edits, dryRun.",
+                            "write_file": "Create new file or overwrite existing (exercise caution with this) Inputs: path, content.",
+                            "read_text_file": "Read complete contents of a file as text Inputs: path, head, tail.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    },
+                    "tools_github": {
+                        "type": "choice",
+                        "instructions": "An AI assistant wants to do the task in \"task\". When present, \"goal\" is what it and the user are working on, \"reason\" is why it needs a tool now, \"expected\" is what the tool should return or change, \"context\" is background from its conversation, and \"environment\" holds facts about its setup. If the github service does it, which of its tools should be used?",
+                        "criteria": {
+                            "search_code": "Search code Inputs: query, fields, order, page, perPage, sort.",
+                            "list_commits": "List commits Inputs: owner, repo, author, fields, page, path, perPage, sha.",
+                            "create_branch": "Create branch Inputs: branch, owner, repo, from_branch.",
+                            "get_file_contents": "Get file or directory contents Inputs: owner, repo, fields, path, ref, sha.",
+                            "create_pull_request": "Open new pull request Inputs: base, head, owner, repo, title, body, draft, maintainer_can_modify.",
+                            "list_issues": "List issues Inputs: owner, repo, after, direction, field_filters, fields, labels, orderBy.",
+                            "issue_write": "Create or update issue/pull request Inputs: method, owner, repo, assignees, body, duplicate_of, issue_fields, issue_number.",
+                            "none_of_these": "None of these tools does this task."
+                        }
+                    }
+                }
+            },
+            "ranking": [
+                [
+                    "filesystem__edit_file",
+                    1.0
+                ],
+                [
+                    "git__git_status",
+                    0.0
+                ],
+                [
+                    "git__git_diff",
+                    0.0
+                ],
+                [
+                    "git__git_log",
+                    0.0
+                ],
+                [
+                    "git__git_commit",
+                    0.0
+                ]
+            ]
+        },
+        "changed": false
+    }
+]
