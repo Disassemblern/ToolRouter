@@ -78,3 +78,13 @@ The four diagrams are in
 - [Low-level Server](https://py.sdk.modelcontextprotocol.io/advanced/low-level-server/)
 - [Subscriptions](https://py.sdk.modelcontextprotocol.io/client/subscriptions/)
 - [Pagination](https://py.sdk.modelcontextprotocol.io/advanced/pagination/)
+
+## Class 8: Use a connection from another task
+
+I ran `python spikes/gateway-class8/check.py` with Python 3.12 and MCP SDK
+2.3.0. One task opened the Class 6 stdio connection. A second task waited
+until it was ready and called `hello`. It received `Hello, ToolRouter!`.
+The first task then closed the connection.
+
+The pool can keep a client open in one task while request handling uses it
+from another task. The task that opens the client also closes it.
