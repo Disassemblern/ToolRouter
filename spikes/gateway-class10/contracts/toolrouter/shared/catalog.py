@@ -28,6 +28,9 @@ class ServerRecord:
 class Catalog:
     servers: tuple[ServerRecord, ...]
 
+    def get(self, tool_id: str) -> ToolRecord | None:
+        return next((t for t in self.tools() if t.id == tool_id), None)
+
     def tools(self) -> tuple[ToolRecord, ...]:
         return tuple(tool for server in self.servers for tool in server.tools)
 

@@ -35,4 +35,4 @@ CLI can register the gateway command with `add_catalog_command(subcommands)`
 and dispatch it through `args.func(args)`. Once `shared/` lands, run the checks
 using the team's package and remove the temporary contracts from `PYTHONPATH`.
 
-The catalog refresh loop and `serve` command are covered in later classes.
+For the current `serve` command and team CLI registration, see [Using ToolRouter](../../docs/using-toolrouter.md).

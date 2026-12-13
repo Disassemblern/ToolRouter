@@ -10,6 +10,7 @@ from pathlib import Path
 from toolrouter.shared.catalog import save_catalog
 
 from .config.load import ConfigError, load_config
+from .serve import add_serve_command
 from .upstream.pool import Pool
 
 
@@ -45,9 +46,16 @@ def add_catalog_command(
     dump.set_defaults(func=run_catalog_dump)
 
 
+def register_commands(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
+    add_catalog_command(subcommands)
+    add_serve_command(subcommands)
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(prog="toolrouter")
-    add_catalog_command(parser.add_subparsers(dest="command", required=True))
+    register_commands(parser.add_subparsers(dest="command", required=True))
     args = parser.parse_args(argv)
-    return run_catalog_dump(args)
+    return int(args.func(args))

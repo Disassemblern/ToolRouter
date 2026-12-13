@@ -5,12 +5,11 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from types import TracebackType
 from typing import Self
 
-from anyio import Event
-
 from ..catalog.build import build_server
 from ..catalog.store import CatalogStore
 from ..config.model import GatewayConfig
-from .connection import Connection, OpenClient, UpstreamError, open_mcp_client
+from .connection import Connection, OpenClient
+from .watch import listen
 
 logger = logging.getLogger(__name__)
 
@@ -20,12 +19,15 @@ class Pool:
         self,
         config: GatewayConfig,
         *,
-        open_client: OpenClient = open_mcp_client,
+        open_client: OpenClient | None = None,
         connect_timeout: float = 30,
         list_timeout: float = 30,
         call_timeout: float = 60,
+        refresh_interval: float = 60,
+        debounce: float = 1,
     ) -> None:
         self.store = CatalogStore(server.name for server in config.servers)
+        self._changed = {server.name: asyncio.Event() for server in config.servers}
         self._connections = {
             server.name: Connection(
                 server,
@@ -38,71 +40,107 @@ class Pool:
         }
         self._context: AbstractAsyncContextManager[Pool] = self._run()
         self.failures: set[str] = set()
+        self._skipped: dict[str, int] = {}
+        self._warned: set[tuple[str, str]] = set()
+        self._interval = refresh_interval
+        self._debounce = debounce
 
     def get(self, server: str) -> Connection | None:
         return self._connections.get(server)
 
-    async def _hold(self, connection: Connection, ready: Event, stop: Event) -> None:
-        try:
-            await connection.hold(ready, stop)
-        except Exception as exc:  # noqa: BLE001 - Each upstream server fails independently.
-            self.failures.add(connection.name)
-            self.store.remove(connection.name)
-            logger.warning(
-                "server %s: connection failed (%s)", connection.name, type(exc).__name__
-            )
-        finally:
-            ready.set()
+    def request_refresh(self, server: str) -> None:
+        self._changed[server].set()
 
-    async def _discover(self, connection: Connection, ready: Event, stop: Event) -> int:
-        await ready.wait()
-        if not connection.available:
-            return 0
-        try:
-            tools = await connection.list_tools()
-        except UpstreamError as exc:
-            self.failures.add(connection.name)
-            stop.set()
-            logger.warning("server %s: %s", connection.name, exc.reason)
-            return 0
+    def _summary(self) -> None:
+        catalog = self.store.current
+        logger.info(
+            "catalog: %d servers, %d tools, %d skipped",
+            len(catalog.servers),
+            len(catalog.tools()),
+            sum(self._skipped.values()),
+        )
 
-        missing = connection.config.disabled_tools - {tool.name for tool in tools}
-        for name in sorted(missing):
-            logger.warning(
-                "server %s: disabled tool %s not found", connection.name, name
-            )
+    async def _discover(self, connection: Connection) -> None:
+        tools = await connection.list_tools()
+        for name in sorted(
+            connection.config.disabled_tools - {tool.name for tool in tools}
+        ):
+            warning = (connection.name, name)
+            if warning not in self._warned:
+                self._warned.add(warning)
+                logger.warning(
+                    "server %s: disabled tool %s not found", connection.name, name
+                )
         record, skipped = build_server(connection.config, tools)
         for reason in skipped:
             logger.info("server %s: skipped %s", connection.name, reason)
         self.store.replace(record)
-        return len(skipped)
+        self._skipped[connection.name] = len(skipped)
+        self.failures.discard(connection.name)
+        self._summary()
+
+    async def _serve_connection(
+        self, connection: Connection, ready: asyncio.Event
+    ) -> None:
+        changed = self._changed[connection.name]
+        while True:
+            try:
+                broken = asyncio.Event()
+
+                def disconnect(signal: asyncio.Event = broken) -> None:
+                    signal.set()
+                    changed.set()
+
+                async with (
+                    connection.open(changed.set, disconnect) as client,
+                    asyncio.TaskGroup() as group,
+                ):
+                    watcher = group.create_task(listen(client, changed.set))
+                    try:
+                        await self._discover(connection)
+                        ready.set()
+                        while True:
+                            try:
+                                await asyncio.wait_for(changed.wait(), self._interval)
+                            except TimeoutError:
+                                pass
+                            if broken.is_set():
+                                raise ConnectionError("connection closed")
+                            if changed.is_set():
+                                await asyncio.sleep(self._debounce)
+                                changed.clear()
+                            await self._discover(connection)
+                    finally:
+                        watcher.cancel()
+            except Exception as exc:  # noqa: BLE001 - Isolate each upstream.
+                self.failures.add(connection.name)
+                self.store.remove(connection.name)
+                self._skipped.pop(connection.name, None)
+                logger.warning(
+                    "server %s: connection failed (%s)",
+                    connection.name,
+                    type(exc).__name__,
+                )
+                self._summary()
+                ready.set()
+            await asyncio.sleep(self._interval)
 
     @asynccontextmanager
     async def _run(self) -> AsyncIterator["Pool"]:
-        tasks = [
-            (connection, Event(), Event()) for connection in self._connections.values()
-        ]
         async with asyncio.TaskGroup() as group:
-            for connection, ready, stop in tasks:
-                group.create_task(self._hold(connection, ready, stop))
+            ready = [asyncio.Event() for _ in self._connections]
+            tasks = [
+                group.create_task(self._serve_connection(connection, event))
+                for connection, event in zip(
+                    self._connections.values(), ready, strict=True
+                )
+            ]
             try:
-                skipped = await asyncio.gather(
-                    *(
-                        self._discover(connection, ready, stop)
-                        for connection, ready, stop in tasks
-                    )
-                )
-                catalog = self.store.current
-                logger.info(
-                    "catalog: %d servers, %d tools, %d skipped",
-                    len(catalog.servers),
-                    len(catalog.tools()),
-                    sum(skipped),
-                )
+                await asyncio.gather(*(event.wait() for event in ready))
                 yield self
             finally:
-                for _, _, stop in tasks:
-                    stop.set()
+                for task in tasks:
+                    task.cancel()
 
     async def __aenter__(self) -> Self:
         await self._context.__aenter__()

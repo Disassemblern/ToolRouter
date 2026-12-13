@@ -1,13 +1,14 @@
 import asyncio
-from collections.abc import Callable
-from contextlib import AbstractAsyncContextManager, AsyncExitStack
+from collections.abc import AsyncIterator, Callable
+from contextlib import AbstractAsyncContextManager, AsyncExitStack, asynccontextmanager
 from typing import Any
 
-from anyio import Event
 from mcp import Client, StdioServerParameters
+from mcp.client.session import MessageHandlerFnT
 from mcp.types import CallToolResult, Tool
 
 from ..config.model import ServerConfig, StdioServer
+from .watch import message_handler
 
 OpenClient = Callable[[ServerConfig], AbstractAsyncContextManager[Client]]
 
@@ -23,22 +24,28 @@ class UpstreamTimeout(UpstreamError):
     """An upstream operation took too long."""
 
 
-def open_mcp_client(config: ServerConfig) -> Client:
+def open_mcp_client(
+    config: ServerConfig, handler: MessageHandlerFnT | None = None
+) -> Client:
     if isinstance(config, StdioServer):
         return Client(
             StdioServerParameters(
                 command=config.command, args=list(config.args), env=dict(config.env)
             ),
             input_required_max_rounds=0,
+            message_handler=handler,
+            cache=None,
         )
-    return Client(config.url, input_required_max_rounds=0)
+    return Client(
+        config.url, input_required_max_rounds=0, message_handler=handler, cache=None
+    )
 
 
 class Connection:
     def __init__(
         self,
         config: ServerConfig,
-        open_client: OpenClient,
+        open_client: OpenClient | None,
         *,
         connect_timeout: float = 30,
         list_timeout: float = 30,
@@ -56,15 +63,22 @@ class Connection:
     def available(self) -> bool:
         return self._client is not None
 
-    async def hold(self, ready: Event, stop: Event) -> None:
+    @asynccontextmanager
+    async def open(
+        self, refresh: Callable[[], None], broken: Callable[[], None]
+    ) -> AsyncIterator[Client]:
         try:
             async with AsyncExitStack() as stack:
                 async with asyncio.timeout(self._connect_timeout):
-                    self._client = await stack.enter_async_context(
+                    client = await stack.enter_async_context(
                         self._open_client(self.config)
+                        if self._open_client
+                        else open_mcp_client(
+                            self.config, message_handler(refresh, broken)
+                        )
                     )
-                ready.set()
-                await stop.wait()
+                self._client = client
+                yield client
         finally:
             self._client = None
 

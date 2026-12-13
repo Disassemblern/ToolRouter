@@ -27,6 +27,13 @@ class TestClient:
         self.mode = mode
         self.calls = 0
 
+    @asynccontextmanager
+    async def listen(self, **kwargs: bool) -> AsyncIterator[object]:
+        from mcp.client.subscriptions import ListenNotSupportedError
+
+        raise ListenNotSupportedError("legacy")
+        yield
+
     async def list_tools(self, *, cursor: str | None) -> ListToolsResult:
         if self.mode == "slow":
             await asyncio.sleep(10)
