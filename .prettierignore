@@ -4,3 +4,4 @@ env/catalogs/
 tasks/*.jsonl
 docs/reports/
 docs/templates/
+tasks/review-sample.md
