@@ -69,13 +69,15 @@ Until `SETUP.md` exists, from the repo root:
 
 1. `uv run toolrouter env sandbox`, then set `TOOLROUTER_SANDBOX` in `.env` to the path it prints.
 2. Set `POSTGRES_PASSWORD` in `.env` to any value, then `docker compose --env-file .env -f env/compose.yaml up -d`.
-3. For each size: `uv run --env-file .env toolrouter catalog dump --config env/servers.S.json --out env/catalogs/catalog.S.json`.
+3. Make the snapshot folder once with `mkdir env/catalogs`, because `catalog dump` does not create it.
+4. For each size: `uv run --env-file .env toolrouter catalog dump --config env/servers.S.json --out env/catalogs/catalog.S.json`.
+5. Run `uv run --env-file .env pytest -m e2e --no-cov tests/e2e/catalog_test.py`, then tell Berken and Elif that the snapshots changed.
 
 The first start downloads every package and image, so it takes a few minutes. The time that matters is the second start.
 
 ## Sandbox accounts
 
-What the PM's accounts should hold, so that the tasks and the context match:
+What the sandbox accounts should hold, so that the tasks and the context match. I make them with the PM, who is a co-owner:
 
 - **GitHub organization `toolrouter-sandbox`:**
     - `web`: the website from `env/sandbox/repo`, with `main` pushed only up to the commit "Add package.json". The local repo then has two commits of `main` and the `feature/contact-form` branch that GitHub does not have, as the context says. Add a few issues, for example one about the footer showing 2025, the labels `bug`, `feature` and `docs`, and one open pull request.
