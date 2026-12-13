@@ -1,0 +1,23 @@
+# The local Postgres for the postgres server, with the shop data from seed/postgres.sql.
+# Start it from the repo root: docker compose --env-file .env -f env/compose.yaml up -d
+name: toolrouter
+services:
+    postgres:
+        image: postgres:18.7-alpine3.25@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+        environment:
+            POSTGRES_DB: shop
+            POSTGRES_USER: shop
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+        ports:
+            # Only this machine can connect. 55432, so a local Postgres on 5432 does not clash.
+            - "127.0.0.1:55432:5432"
+        volumes:
+            - ./seed/postgres.sql:/docker-entrypoint-initdb.d/shop.sql:ro
+        # The data lives in memory, so every new container starts again from the seed.
+        tmpfs:
+            - /var/lib/postgresql
+        healthcheck:
+            test: ["CMD", "pg_isready", "-U", "shop", "-d", "shop"]
+            interval: 2s
+            timeout: 5s
+            retries: 15

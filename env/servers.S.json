@@ -1,0 +1,34 @@
+{
+    "context": "Notebook Corner is a small stationery shop. Its web team is Deniz Aydin, Sam Carter and Ece Yilmaz. The sandbox folder holds the team's shared files (notes, reports, CSV data, lists and drafts) as they are on disk now. The local git repo holds the shop's website. Its main branch has the 1.0.0 release and some changes that are not committed yet, and the feature/contact-form branch is not merged. The team keeps facts about people and projects in a knowledge graph. Times are for Istanbul (Europe/Istanbul) unless the user names another place.",
+    "mcpServers": {
+        "filesystem": {
+            "description": "Local files: the web team's notes, reports, CSV data, lists and drafts in the sandbox folder, as they are on disk now.",
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.3", "${TOOLROUTER_SANDBOX}/files"],
+            "disabledTools": ["read_file"]
+        },
+        "git": {
+            "description": "Local git repository: commits, branches, diffs and history of the shop website's repo in the sandbox.",
+            "command": "uvx",
+            "args": ["mcp-server-git@2026.12.11", "--repository", "${TOOLROUTER_SANDBOX}/repo"]
+        },
+        "memory": {
+            "description": "Long-term memory: a knowledge graph of people, projects and facts kept between conversations.",
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"],
+            "env": {
+                "MEMORY_FILE_PATH": "${TOOLROUTER_SANDBOX}/memory.jsonl"
+            }
+        },
+        "time": {
+            "description": "Clock: what time it is in any time zone, conversions between zones, and how long ago something was.",
+            "command": "uvx",
+            "args": ["mcp-server-time@2026.12.5", "--local-timezone=Europe/Istanbul"]
+        },
+        "fetch": {
+            "description": "Web page reader: gets the text of a page at a URL as Markdown, without a browser.",
+            "command": "uvx",
+            "args": ["mcp-server-fetch@2026.12.11"]
+        }
+    }
+}

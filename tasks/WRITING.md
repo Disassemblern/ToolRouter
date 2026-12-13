@@ -43,7 +43,7 @@ In the file, each task is on one line.
 - At least 100 tasks; aim for 120.
 - At least 8 per server in catalog L.
 - At least 30% `confusable`.
-- At least 30 whose first expected tool is in catalog S, so size S has enough runs.
+- At least 30 whose first expected tool is in catalog S, so size S has enough runs. S has filesystem, git, memory, time and fetch. M adds github and postgres. L adds playwright, sqlite, slack and everything.
 - A mix of reading, searching, and creating or changing things.
 
 ## Check your tasks
@@ -63,3 +63,10 @@ Add `--sample` to write `tasks/review-sample.md`: every fifth task by sorted id,
 - `files/`: notes, reports, lists, recipes, travel plans, a log and a settings file of a small stationery shop's web team.
 - `repo/`: the git repo of the shop's website. `main` has 11 commits and the release 1.0.0. `feature/contact-form` adds a contact page in 4 commits of its own and is not merged. On `main`, `CHANGELOG.md` has a staged change, `index.html` a change that is not staged, and `todo.md` is not tracked.
 - `library.db`: an SQLite library with `books`, `members` and `loans`. Loans with no `returned` date are still out.
+- `memory.jsonl`: the memory server's knowledge graph, made when the server first saves something. `env sandbox` deletes it, so the graph starts empty.
+
+Outside `env/sandbox/`:
+
+- The Postgres `shop` database, from `env/seed/postgres.sql`: the online shop's `customers` (10), `products` (12) and `orders` (28), from January to March 2026. Prices are in Turkish lira. The pencil case is out of stock.
+- The GitHub organization and the Slack workspace: see "Sandbox accounts" in `env/SERVERS.md`.
+- Each config's `context` in `env/servers.*.json`: the facts every mode gets. Read it, so that your situations do not repeat it.

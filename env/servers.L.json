@@ -1,0 +1,150 @@
+{
+    "context": "Notebook Corner is a small stationery shop. Its web team is Deniz Aydin, Sam Carter and Ece Yilmaz. The sandbox folder holds the team's shared files (notes, reports, CSV data, lists and drafts) as they are on disk now. The local git repo holds the shop's website. Its main branch has the 1.0.0 release and some changes that are not committed yet, and the feature/contact-form branch is not merged. The website's repo on GitHub is toolrouter-sandbox/web, which has neither the last two commits of main nor the feature branch. The toolrouter-sandbox organization also has the api and docs repos, and bugs and feature requests are tracked there as GitHub issues. The online shop's customers, products and orders are in the Postgres database. The team keeps facts about people and projects in a knowledge graph. Times are for Istanbul (Europe/Istanbul) unless the user names another place. Library data (books, members, loans) is in SQLite. The team talks in Slack, in #general, #dev and #random.",
+    "mcpServers": {
+        "filesystem": {
+            "description": "Local files: the web team's notes, reports, CSV data, lists and drafts in the sandbox folder, as they are on disk now.",
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.3", "${TOOLROUTER_SANDBOX}/files"],
+            "disabledTools": ["read_file"]
+        },
+        "git": {
+            "description": "Local git repository: commits, branches, diffs and history of the shop website's repo in the sandbox.",
+            "command": "uvx",
+            "args": ["mcp-server-git@2026.12.11", "--repository", "${TOOLROUTER_SANDBOX}/repo"]
+        },
+        "memory": {
+            "description": "Long-term memory: a knowledge graph of people, projects and facts kept between conversations.",
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"],
+            "env": {
+                "MEMORY_FILE_PATH": "${TOOLROUTER_SANDBOX}/memory.jsonl"
+            }
+        },
+        "time": {
+            "description": "Clock: what time it is in any time zone, conversions between zones, and how long ago something was.",
+            "command": "uvx",
+            "args": ["mcp-server-time@2026.12.5", "--local-timezone=Europe/Istanbul"]
+        },
+        "fetch": {
+            "description": "Web page reader: gets the text of a page at a URL as Markdown, without a browser.",
+            "command": "uvx",
+            "args": ["mcp-server-fetch@2026.12.11"]
+        },
+        "github": {
+            "description": "GitHub: repositories, issues, pull requests, code and users on github.com.",
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "-e",
+                "GITHUB_PERSONAL_ACCESS_TOKEN",
+                "-e",
+                "GITHUB_TOOLSETS",
+                "ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}",
+                "GITHUB_TOOLSETS": "default,labels,actions,git"
+            },
+            "disabledTools": ["delete_repository", "ui_get"]
+        },
+        "postgres": {
+            "description": "Shop database (PostgreSQL): the online shop's customers, products and orders.",
+            "command": "npx",
+            "args": ["-y", "@toolbox-sdk/server@1.20.0", "--prebuilt", "postgres", "--stdio"],
+            "env": {
+                "POSTGRES_HOST": "127.0.0.1",
+                "POSTGRES_PORT": "55432",
+                "POSTGRES_DATABASE": "shop",
+                "POSTGRES_USER": "shop",
+                "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD}"
+            },
+            "disabledTools": [
+                "list_active_queries",
+                "list_available_extensions",
+                "list_installed_extensions",
+                "long_running_transactions",
+                "list_locks",
+                "replication_stats",
+                "list_autovacuum_configurations",
+                "list_memory_configurations",
+                "list_top_bloated_tables",
+                "list_replication_slots",
+                "list_invalid_indexes",
+                "list_triggers",
+                "list_sequences",
+                "list_query_stats",
+                "get_column_cardinality",
+                "list_publication_tables",
+                "list_tablespaces",
+                "list_pg_settings",
+                "list_database_stats",
+                "list_roles",
+                "list_stored_procedure"
+            ]
+        },
+        "playwright": {
+            "description": "Web browser: opens pages in a real browser to click, type, fill in forms and take screenshots.",
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "--init",
+                "mcr.microsoft.com/playwright/mcp:v0.0.87@sha256:34a09f5634672531a7955a6a9ae5a4934aa014ec7afc91606c91a8c060d30c14"
+            ],
+            "disabledTools": ["browser_run_code_unsafe"]
+        },
+        "sqlite": {
+            "description": "Library database (SQLite): the books, members and loans of a small lending library.",
+            "command": "npx",
+            "args": ["-y", "@toolbox-sdk/server@1.20.0", "--prebuilt", "sqlite", "--stdio"],
+            "env": {
+                "SQLITE_DATABASE": "${TOOLROUTER_SANDBOX}/library.db"
+            }
+        },
+        "slack": {
+            "description": "Team chat (Slack): the channels, messages, threads and people of the team's workspace.",
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "-e",
+                "SLACK_MCP_XOXB_TOKEN",
+                "-e",
+                "SLACK_MCP_ADD_MESSAGE_TOOL",
+                "-e",
+                "SLACK_MCP_REACTION_TOOL",
+                "ghcr.io/korotovsky/slack-mcp-server:v1.3.0@sha256:35cbc988d9282409e27b755957e48a6096fcf037dee72118e97177fe38b1a1b3",
+                "--transport",
+                "stdio"
+            ],
+            "env": {
+                "SLACK_MCP_XOXB_TOKEN": "${SLACK_BOT_TOKEN}",
+                "SLACK_MCP_ADD_MESSAGE_TOOL": "true",
+                "SLACK_MCP_REACTION_TOOL": "true"
+            },
+            "disabledTools": [
+                "conversations_search_messages",
+                "conversations_unreads",
+                "conversations_mark",
+                "saved_list",
+                "saved_update",
+                "saved_clear_completed",
+                "usergroups_list",
+                "usergroups_me",
+                "usergroups_create",
+                "usergroups_update",
+                "usergroups_users_update"
+            ]
+        },
+        "everything": {
+            "description": "MCP test server: demo tools that echo text, add numbers and try out protocol features.",
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-everything@2.4.1", "stdio"],
+            "disabledTools": ["get-env"]
+        }
+    }
+}
