@@ -1,4 +1,3 @@
-from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 import uvicorn
@@ -11,6 +10,8 @@ from mcp.types import (
     PaginatedRequestParams,
 )
 
+from toolrouter import __version__
+
 from .passthrough import Passthrough
 from .results import error
 from .router import Router
@@ -20,16 +21,10 @@ from .schemas import meta_tools
 def build_server(mode: str, handler: Passthrough) -> Server[Any]:
     router = handler if mode == "router" and isinstance(handler, Router) else None
 
-    async def list_tools(
-        ctx: ServerRequestContext[Any], params: PaginatedRequestParams | None
-    ) -> ListToolsResult:
-        return ListToolsResult(
-            tools=meta_tools(router.free_context) if router else handler.list_tools()
-        )
+    async def list_tools(ctx: ServerRequestContext[Any], params: PaginatedRequestParams | None) -> ListToolsResult:
+        return ListToolsResult(tools=meta_tools(router.free_context) if router else handler.list_tools())
 
-    async def call_tool(
-        ctx: ServerRequestContext[Any], params: CallToolRequestParams
-    ) -> CallToolResult:
+    async def call_tool(ctx: ServerRequestContext[Any], params: CallToolRequestParams) -> CallToolResult:
         args = params.arguments or {}
         if router is None:
             return await handler.call(params.name, args)
@@ -56,9 +51,7 @@ def build_server(mode: str, handler: Passthrough) -> Server[Any]:
                     "call",
                     tool=name if isinstance(name, str) else None,
                     server=None,
-                    argument_names=list(arguments)
-                    if isinstance(arguments, dict)
-                    else [],
+                    argument_names=list(arguments) if isinstance(arguments, dict) else [],
                     ms=0.0,
                     is_error=True,
                     error="invalid_arguments",
@@ -67,20 +60,12 @@ def build_server(mode: str, handler: Passthrough) -> Server[Any]:
             return await router.call(name, arguments)
         return error(f"Unknown gateway tool '{params.name}'.")
 
-    try:
-        release = version("toolrouter")
-    except PackageNotFoundError:
-        release = "0+local"
-    return Server(
-        "toolrouter", version=release, on_list_tools=list_tools, on_call_tool=call_tool
-    )
+    return Server("toolrouter", version=__version__, on_list_tools=list_tools, on_call_tool=call_tool)
 
 
 async def run(server: Server[Any], transport: str, port: int) -> None:
     if transport == "http":
-        config = uvicorn.Config(
-            server.streamable_http_app(), host="127.0.0.1", port=port, log_config=None
-        )
+        config = uvicorn.Config(server.streamable_http_app(), host="127.0.0.1", port=port, log_config=None)
         await uvicorn.Server(config).serve()
     else:
         async with stdio_server() as (reader, writer):

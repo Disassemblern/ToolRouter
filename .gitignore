@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python and tools
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+
+# Generated data
+results/
+env/sandbox/

@@ -50,23 +50,20 @@ def load_server(name: str, data: Any, environ: Mapping[str, str]) -> ServerConfi
     if unknown:
         raise ConfigError(f"{label}: unknown field {min(unknown)}")
     description = string(data.get("description"), f"{label}: description")
-    disabled = frozenset(
-        strings(data.get("disabledTools", []), f"{label}: disabledTools")
-    )
+    disabled = frozenset(strings(data.get("disabledTools", []), f"{label}: disabledTools"))
     if "url" in data:
         field = f"{label}: url"
         url = expand(string(data["url"], field), field, environ)
         return HttpServer(name, description, url, disabled)
     command = string(data["command"], f"{label}: command")
-    args = strings(data.get("args", []), f"{label}: args")
+    args = tuple(
+        expand(arg, f"{label}: args[{index}]", environ)
+        for index, arg in enumerate(strings(data.get("args", []), f"{label}: args"))
+    )
     env = data.get("env", {})
-    if not isinstance(env, dict) or not all(
-        isinstance(value, str) for value in env.values()
-    ):
+    if not isinstance(env, dict) or not all(isinstance(value, str) for value in env.values()):
         raise ConfigError(f"{label}: env must be an object of strings")
-    expanded = {
-        key: expand(value, f"{label}: env.{key}", environ) for key, value in env.items()
-    }
+    expanded = {key: expand(value, f"{label}: env.{key}", environ) for key, value in env.items()}
     return StdioServer(name, description, command, args, expanded, disabled)
 
 
@@ -87,8 +84,6 @@ def load_config(path: Path, environ: Mapping[str, str]) -> GatewayConfig:
     if not isinstance(context, str) or len(context) > 1000:
         raise ConfigError("context must be a string of at most 1,000 characters")
     return GatewayConfig(
-        tuple(
-            load_server(name, settings, environ) for name, settings in servers.items()
-        ),
+        tuple(load_server(name, settings, environ) for name, settings in servers.items()),
         context,
     )

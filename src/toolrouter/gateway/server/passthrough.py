@@ -19,9 +19,7 @@ class Passthrough:
 
     def list_tools(self) -> list[Tool]:
         return [
-            Tool(
-                name=t.id, description=t.description, input_schema=dict(t.input_schema)
-            )
+            Tool(name=t.id, description=t.description, input_schema=dict(t.input_schema))
             for t in self.store.current.tools()
         ]
 
@@ -32,9 +30,7 @@ class Passthrough:
         server = None
         if record is None:
             reason = "unknown_tool"
-            result = error(
-                f"Unknown tool '{name}'. Call search_tools to find tool names."
-            )
+            result = error(f"Unknown tool '{name}'. Call search_tools to find tool names.")
         else:
             server = record.server
             connection = self.pool.get(server)

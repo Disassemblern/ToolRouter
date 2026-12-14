@@ -1,0 +1,6 @@
+uv.lock
+results/
+env/catalogs/
+tasks/*.jsonl
+docs/reports/
+docs/templates/

@@ -12,6 +12,7 @@ from mcp.server.subscriptions import (
     ToolsListChanged,
 )
 from mcp.types import ListToolsResult, PaginatedRequestParams, Tool
+
 from toolrouter.shared.ranking import Candidate, Ranking
 
 from ..config.model import GatewayConfig, HttpServer
@@ -27,9 +28,7 @@ async def test_notification_makes_new_tool_searchable() -> None:
     subscribed = asyncio.Event()
 
     class TestBus(InMemorySubscriptionBus):
-        def subscribe(
-            self, listener: Callable[[ServerEvent], None]
-        ) -> Callable[[], None]:
+        def subscribe(self, listener: Callable[[ServerEvent], None]) -> Callable[[], None]:
             unsubscribe = super().subscribe(listener)
             subscribed.set()
             return unsubscribe
@@ -37,14 +36,10 @@ async def test_notification_makes_new_tool_searchable() -> None:
     bus = TestBus()
     tools = [Tool(name="one", input_schema={"type": "object"})]
 
-    async def list_tools(
-        ctx: ServerRequestContext[Any], params: PaginatedRequestParams | None
-    ) -> ListToolsResult:
+    async def list_tools(ctx: ServerRequestContext[Any], params: PaginatedRequestParams | None) -> ListToolsResult:
         return ListToolsResult(tools=tools)
 
-    server: Server[Any] = Server(
-        "dynamic", on_list_tools=list_tools, on_subscriptions_listen=ListenHandler(bus)
-    )
+    server: Server[Any] = Server("dynamic", on_list_tools=list_tools, on_subscriptions_listen=ListenHandler(bus))
     config = GatewayConfig((HttpServer("local", "Test", "http://localhost"),))
     async with (
         asyncio.timeout(10),
@@ -64,7 +59,4 @@ async def test_notification_makes_new_tool_searchable() -> None:
         while not pool.store.current.get("local__new"):
             await asyncio.sleep(0.01)
         result = await router.search("new")
-        assert (
-            result.structured_content
-            and result.structured_content["tools"][0]["name"] == "local__new"
-        )
+        assert result.structured_content and result.structured_content["tools"][0]["name"] == "local__new"

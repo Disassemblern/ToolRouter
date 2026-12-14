@@ -31,8 +31,7 @@ SEARCH_SCHEMA: dict[str, Any] = {
     "properties": {
         "query": {
             "type": "string",
-            "description": "One short sentence: what you want to do. "
-            "Name the service if you know it.",
+            "description": "One short sentence: what you want to do. Name the service if you know it.",
         },
         "goal": {
             "type": "string",
@@ -49,8 +48,7 @@ SEARCH_SCHEMA: dict[str, Any] = {
         "expected": {
             "type": "string",
             "maxLength": 300,
-            "description": "What the tool should return or change, "
-            "and whether it should only read.",
+            "description": "What the tool should return or change, and whether it should only read.",
         },
         "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
     },

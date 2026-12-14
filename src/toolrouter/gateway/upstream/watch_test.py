@@ -64,9 +64,7 @@ async def test_retry_refresh_and_disconnect(monkeypatch: pytest.MonkeyPatch) -> 
             return ListToolsResult(tools=[Tool(name=n, input_schema={}) for n in names])
 
     @asynccontextmanager
-    async def connect(
-        config: ServerConfig, handler: MessageHandlerFnT
-    ) -> AsyncIterator[Client]:
+    async def connect(config: ServerConfig, handler: MessageHandlerFnT) -> AsyncIterator[Client]:
         nonlocal attempts
         attempts += 1
         if attempts == 1:
@@ -75,9 +73,7 @@ async def test_retry_refresh_and_disconnect(monkeypatch: pytest.MonkeyPatch) -> 
         yield cast(Client, Dynamic("ok"))
 
     monkeypatch.setattr(connection, "open_mcp_client", connect)
-    config = GatewayConfig(
-        (HttpServer("local", "Test", "http://localhost", frozenset({"hidden"})),)
-    )
+    config = GatewayConfig((HttpServer("local", "Test", "http://localhost", frozenset({"hidden"})),))
     async with (
         asyncio.timeout(4),
         Pool(config, refresh_interval=0.15, debounce=0.01) as pool,
@@ -92,11 +88,7 @@ async def test_retry_refresh_and_disconnect(monkeypatch: pytest.MonkeyPatch) -> 
         async with asyncio.timeout(0.12):
             while not pool.store.current.get("local__new"):
                 await asyncio.sleep(0.002)
-        assert (
-            listings == 2
-            and snapshot.get("local__old")
-            and not pool.store.current.get("local__old")
-        )
+        assert listings == 2 and snapshot.get("local__old") and not pool.store.current.get("local__old")
         while listings < 3:
             await asyncio.sleep(0.005)
         with pytest.raises(OSError):

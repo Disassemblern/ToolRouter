@@ -27,18 +27,14 @@ tools = [
 ]
 
 
-async def list_tools(
-    ctx: ServerRequestContext, params: PaginatedRequestParams | None
-) -> ListToolsResult:
+async def list_tools(ctx: ServerRequestContext, params: PaginatedRequestParams | None) -> ListToolsResult:
     if params is None or params.cursor is None:
         return ListToolsResult(tools=tools[:1], next_cursor="second-page")
     assert params.cursor == "second-page"
     return ListToolsResult(tools=tools[1:])
 
 
-async def call_tool(
-    ctx: ServerRequestContext, params: CallToolRequestParams
-) -> CallToolResult:
+async def call_tool(ctx: ServerRequestContext, params: CallToolRequestParams) -> CallToolResult:
     if params.name == "notify":
         if ctx.protocol_version == "2026-07-28":
             await bus.publish(ToolsListChanged())
@@ -48,9 +44,7 @@ async def call_tool(
     elif params.name == "hello":
         text = "Hello, ToolRouter!"
     else:
-        return CallToolResult(
-            content=[TextContent(type="text", text="Unknown tool.")], is_error=True
-        )
+        return CallToolResult(content=[TextContent(type="text", text="Unknown tool.")], is_error=True)
     return CallToolResult(
         content=[TextContent(type="text", text=text)],
         structured_content={"message": text},

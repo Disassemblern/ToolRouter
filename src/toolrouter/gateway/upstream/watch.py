@@ -5,9 +5,7 @@ from mcp.client.session import IncomingMessage, MessageHandlerFnT
 from mcp.client.subscriptions import ListenNotSupportedError, ToolsListChanged
 
 
-def message_handler(
-    refresh: Callable[[], None], broken: Callable[[], None]
-) -> MessageHandlerFnT:
+def message_handler(refresh: Callable[[], None], broken: Callable[[], None]) -> MessageHandlerFnT:
     async def handle(message: IncomingMessage) -> None:
         if isinstance(message, Exception):
             broken()

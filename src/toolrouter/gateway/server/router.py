@@ -3,6 +3,7 @@ from time import perf_counter
 from typing import Any
 
 from mcp.types import CallToolResult
+
 from toolrouter.shared.ranking import Classifier, ClassifierError, SearchRequest
 
 from ..catalog.store import CatalogStore
@@ -74,9 +75,7 @@ class Router(Passthrough):
             ):
                 fields[key] = (value or "").strip()[:300]
         request = (
-            SearchRequest(query, **fields, environment=self.environment)
-            if self.use_context
-            else SearchRequest(query)
+            SearchRequest(query, **fields, environment=self.environment) if self.use_context else SearchRequest(query)
         )
         k = max(1, min(10, self.default_k if limit is None else limit))
         catalog = self.store.current
@@ -95,9 +94,7 @@ class Router(Passthrough):
             try:
                 async with asyncio.timeout(self.search_timeout):
                     ranking = await self.classifier.rank(request, catalog, k)
-                stats.update(
-                    classifier=ranking.classifier, classifier_tokens=ranking.tokens
-                )
+                stats.update(classifier=ranking.classifier, classifier_tokens=ranking.tokens)
                 for candidate in ranking.candidates:
                     record = catalog.get(candidate.tool_id)
                     if record is not None:
@@ -115,7 +112,10 @@ class Router(Passthrough):
                 failure = exc.reason if isinstance(exc, ClassifierError) else "timeout"
                 if failure.startswith("too_many_tools:"):
                     server = failure.split(":", 1)[1]
-                    message = f"Tool search failed: the {server} server has too many tools. Ask the user to turn some off with disabledTools."
+                    message = (
+                        f"Tool search failed: the {server} server has too many tools. "
+                        "Ask the user to turn some off with disabledTools."
+                    )
                 else:
                     message = f"Tool search failed ({failure}). Try again."
         stats["search_ms"] = round((perf_counter() - start) * 1000, 1)

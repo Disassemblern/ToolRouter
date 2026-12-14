@@ -28,6 +28,7 @@ async def dump_catalog(config_path: Path, output_path: Path) -> int:
 
 
 def run_catalog_dump(args: argparse.Namespace) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
     try:
         return asyncio.run(dump_catalog(args.config, args.out))
     except (ConfigError, OSError) as exc:
@@ -43,19 +44,11 @@ def add_catalog_command(
     dump = subparser.add_parser("dump", help="Save a live catalog as JSON")
     dump.add_argument("--config", type=Path, required=True)
     dump.add_argument("--out", type=Path, required=True)
-    dump.set_defaults(func=run_catalog_dump)
+    dump.set_defaults(handler=run_catalog_dump)
 
 
-def register_commands(
+def register(
     subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
 ) -> None:
     add_catalog_command(subcommands)
     add_serve_command(subcommands)
-
-
-def main(argv: list[str] | None = None) -> int:
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    parser = argparse.ArgumentParser(prog="toolrouter")
-    register_commands(parser.add_subparsers(dest="command", required=True))
-    args = parser.parse_args(argv)
-    return int(args.func(args))

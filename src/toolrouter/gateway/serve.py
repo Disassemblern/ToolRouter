@@ -6,8 +6,9 @@ import logging
 import os
 import sys
 from contextlib import AsyncExitStack
+from importlib import import_module
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 from toolrouter.shared.ranking import Classifier
 
@@ -20,9 +21,11 @@ from .upstream.pool import Pool
 
 
 def load_classifier(name: Literal["jev", "keyword"]) -> Classifier:
-    from toolrouter.classifier import create_classifier
-
-    return create_classifier(name)
+    module = import_module("toolrouter.classifier")
+    factory = getattr(module, "create_classifier", None)
+    if factory is None:
+        raise ImportError("The classifier package does not provide create_classifier yet.")
+    return cast(Classifier, factory(name))
 
 
 async def serve(args: argparse.Namespace) -> None:
@@ -52,6 +55,7 @@ async def serve(args: argparse.Namespace) -> None:
 
 
 def run_serve(args: argparse.Namespace) -> int:
+    logging.basicConfig(format="%(message)s")
     logging.getLogger().setLevel(args.log_level.upper())
     try:
         asyncio.run(serve(args))
@@ -80,4 +84,4 @@ def add_serve_command(
         choices=("debug", "info", "warning", "error", "critical"),
         default="info",
     )
-    parser.set_defaults(func=run_serve)
+    parser.set_defaults(handler=run_serve)

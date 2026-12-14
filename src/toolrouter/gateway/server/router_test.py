@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from mcp import Client
 from mcp.types import CallToolResult, TextContent
+
 from toolrouter.shared.ranking import Candidate, ClassifierError, Ranking, SearchRequest
 
 from ..config.model import GatewayConfig, HttpServer
@@ -68,9 +69,7 @@ async def test_mcp_search_and_call(pool: Pool, tmp_path: Path) -> None:
             }
             result = await client.call_tool("search_tools", args)
             assert classifier.requests[-1] == (
-                SearchRequest(
-                    "say hello", "a" * 300, "", "greeting", environment="sandbox facts"
-                ),
+                SearchRequest("say hello", "a" * 300, "", "greeting", environment="sandbox facts"),
                 pool.store.current,
                 1,
             )
@@ -123,23 +122,16 @@ async def test_mcp_search_and_call(pool: Pool, tmp_path: Path) -> None:
             "error",
         }
         assert entries[1]["argument_names"] == ["name"]
-        assert (
-            "private-value" not in path.read_text()
-            and "sandbox facts" not in path.read_text()
-        )
+        assert "private-value" not in path.read_text() and "sandbox facts" not in path.read_text()
         async with Client(build_server("passthrough", router)) as client:
             assert {t.name for t in (await client.list_tools()).tools} == {
                 "local__hello",
                 "local__count",
             }
-            assert (
-                content(await client.call_tool("local__count", {"text": "abc"})) == "3"
-            )
+            assert content(await client.call_tool("local__count", {"text": "abc"})) == "3"
 
 
-async def test_search_modes_and_failures(
-    pool: Pool, monkeypatch: pytest.MonkeyPatch
-) -> None:
+async def test_search_modes_and_failures(pool: Pool, monkeypatch: pytest.MonkeyPatch) -> None:
     classifier = FakeClassifier(Ranking((), "fake", 0))
     async with pool:
         router = Router(
@@ -153,9 +145,7 @@ async def test_search_modes_and_failures(
         )
         async with Client(build_server("router", router)) as client:
             first = (await client.list_tools()).tools[0]
-            assert first.description == FREE_DESCRIPTION and first.input_schema[
-                "required"
-            ] == ["query", "context"]
+            assert first.description == FREE_DESCRIPTION and first.input_schema["required"] == ["query", "context"]
         assert not (await router.search(" q ", context="x" * 950, limit=90)).is_error
         assert classifier.requests[-1] == (
             SearchRequest("q", context="x" * 900, environment="facts"),
@@ -171,25 +161,19 @@ async def test_search_modes_and_failures(
             classifier.answer = ClassifierError(reason)
             result = await router.search("q")
             assert result.is_error and (
-                reason in content(result)
-                or "local server has too many tools" in content(result)
+                reason in content(result) or "local server has too many tools" in content(result)
             )
 
         async def slow(*args: object) -> None:
             await asyncio.sleep(5)
 
         monkeypatch.setattr(classifier, "rank", slow)
-        assert (
-            content(await router.search("q"))
-            == "Tool search failed (timeout). Try again."
-        )
+        assert content(await router.search("q")) == "Tool search failed (timeout). Try again."
 
 
 async def test_call_failures(pool: Pool, monkeypatch: pytest.MonkeyPatch) -> None:
     async with pool:
-        router = Router(
-            pool.store, pool, FakeClassifier(Ranking((), "demo", 0)), RequestLog(None)
-        )
+        router = Router(pool.store, pool, FakeClassifier(Ranking((), "demo", 0)), RequestLog(None))
         assert "Unknown tool" in content(await router.call("unknown", {}))
         connection = Mock()
         monkeypatch.setattr(pool, "get", lambda _: connection)

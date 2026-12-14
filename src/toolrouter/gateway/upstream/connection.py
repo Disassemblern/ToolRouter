@@ -24,21 +24,15 @@ class UpstreamTimeout(UpstreamError):
     """An upstream operation took too long."""
 
 
-def open_mcp_client(
-    config: ServerConfig, handler: MessageHandlerFnT | None = None
-) -> Client:
+def open_mcp_client(config: ServerConfig, handler: MessageHandlerFnT | None = None) -> Client:
     if isinstance(config, StdioServer):
         return Client(
-            StdioServerParameters(
-                command=config.command, args=list(config.args), env=dict(config.env)
-            ),
+            StdioServerParameters(command=config.command, args=list(config.args), env=dict(config.env)),
             input_required_max_rounds=0,
             message_handler=handler,
             cache=None,
         )
-    return Client(
-        config.url, input_required_max_rounds=0, message_handler=handler, cache=None
-    )
+    return Client(config.url, input_required_max_rounds=0, message_handler=handler, cache=None)
 
 
 class Connection:
@@ -64,18 +58,14 @@ class Connection:
         return self._client is not None
 
     @asynccontextmanager
-    async def open(
-        self, refresh: Callable[[], None], broken: Callable[[], None]
-    ) -> AsyncIterator[Client]:
+    async def open(self, refresh: Callable[[], None], broken: Callable[[], None]) -> AsyncIterator[Client]:
         try:
             async with AsyncExitStack() as stack:
                 async with asyncio.timeout(self._connect_timeout):
                     client = await stack.enter_async_context(
                         self._open_client(self.config)
                         if self._open_client
-                        else open_mcp_client(
-                            self.config, message_handler(refresh, broken)
-                        )
+                        else open_mcp_client(self.config, message_handler(refresh, broken))
                     )
                 self._client = client
                 yield client

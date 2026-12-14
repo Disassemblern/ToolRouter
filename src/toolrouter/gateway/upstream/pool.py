@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from collections.abc import AsyncIterator
-from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager, suppress
 from types import TracebackType
 from typing import Self
 
@@ -62,15 +62,11 @@ class Pool:
 
     async def _discover(self, connection: Connection) -> None:
         tools = await connection.list_tools()
-        for name in sorted(
-            connection.config.disabled_tools - {tool.name for tool in tools}
-        ):
+        for name in sorted(connection.config.disabled_tools - {tool.name for tool in tools}):
             warning = (connection.name, name)
             if warning not in self._warned:
                 self._warned.add(warning)
-                logger.warning(
-                    "server %s: disabled tool %s not found", connection.name, name
-                )
+                logger.warning("server %s: disabled tool %s not found", connection.name, name)
         record, skipped = build_server(connection.config, tools)
         for reason in skipped:
             logger.info("server %s: skipped %s", connection.name, reason)
@@ -79,9 +75,7 @@ class Pool:
         self.failures.discard(connection.name)
         self._summary()
 
-    async def _serve_connection(
-        self, connection: Connection, ready: asyncio.Event
-    ) -> None:
+    async def _serve_connection(self, connection: Connection, ready: asyncio.Event) -> None:
         changed = self._changed[connection.name]
         while True:
             try:
@@ -100,10 +94,8 @@ class Pool:
                         await self._discover(connection)
                         ready.set()
                         while True:
-                            try:
+                            with suppress(TimeoutError):
                                 await asyncio.wait_for(changed.wait(), self._interval)
-                            except TimeoutError:
-                                pass
                             if broken.is_set():
                                 raise ConnectionError("connection closed")
                             if changed.is_set():
@@ -112,7 +104,7 @@ class Pool:
                             await self._discover(connection)
                     finally:
                         watcher.cancel()
-            except Exception as exc:  # noqa: BLE001 - Isolate each upstream.
+            except Exception as exc:
                 self.failures.add(connection.name)
                 self.store.remove(connection.name)
                 self._skipped.pop(connection.name, None)
@@ -131,9 +123,7 @@ class Pool:
             ready = [asyncio.Event() for _ in self._connections]
             tasks = [
                 group.create_task(self._serve_connection(connection, event))
-                for connection, event in zip(
-                    self._connections.values(), ready, strict=True
-                )
+                for connection, event in zip(self._connections.values(), ready, strict=True)
             ]
             try:
                 await asyncio.gather(*(event.wait() for event in ready))

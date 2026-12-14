@@ -18,7 +18,7 @@ def test_valid_settings(tmp_path: Path) -> None:
                     "files": {
                         "description": "Files",
                         "command": "node",
-                        "args": ["server.js"],
+                        "args": ["server.js", "${TOOLROUTER_SANDBOX}/files"],
                         "env": {"TOKEN": "prefix-${TOKEN}"},
                         "disabledTools": ["write_file"],
                     },
@@ -32,14 +32,14 @@ def test_valid_settings(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    config = load_config(path, {"TOKEN": "test", "HOST": "example.org"})
+    config = load_config(path, {"TOKEN": "test", "HOST": "example.org", "TOOLROUTER_SANDBOX": "test folder"})
     assert config == GatewayConfig(
         (
             StdioServer(
                 "files",
                 "Files",
                 "node",
-                ("server.js",),
+                ("server.js", "test folder/files"),
                 {"TOKEN": "prefix-test"},
                 frozenset({"write_file"}),
             ),
@@ -52,14 +52,17 @@ def test_valid_settings(tmp_path: Path) -> None:
 def test_default_settings(tmp_path: Path) -> None:
     path = tmp_path / "servers.json"
     path.write_text('{"mcpServers":{"files":{"description":"Files","command":"node"}}}')
-    assert load_config(path, {}) == GatewayConfig(
-        (StdioServer("files", "Files", "node", (), {}),)
-    )
+    assert load_config(path, {}) == GatewayConfig((StdioServer("files", "Files", "node", (), {}),))
 
 
 @pytest.mark.parametrize(
     ("name", "settings", "field"),
     [
+        (
+            "files",
+            {"command": "node", "description": "Files", "args": ["server.js", "${MISSING}/files"]},
+            r"server files: args\[1\]: MISSING is not set",
+        ),
         ("bad_name", {}, "invalid name"),
         ("test", [], "object"),
         ("test", {}, "exactly one"),

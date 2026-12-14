@@ -10,9 +10,7 @@ class CatalogStore:
         self.current = Catalog(())
 
     def _publish(self) -> None:
-        self.current = Catalog(
-            tuple(self._records[name] for name in self._names if name in self._records)
-        )
+        self.current = Catalog(tuple(self._records[name] for name in self._names if name in self._records))
 
     def replace(self, server: ServerRecord) -> None:
         self._records[server.name] = server

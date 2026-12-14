@@ -40,9 +40,7 @@ class TestClient:
         if self.mode == "error":
             raise ValueError("private value")
         if cursor is None:
-            return ListToolsResult(
-                tools=[Tool(name="one", input_schema={})], next_cursor="next"
-            )
+            return ListToolsResult(tools=[Tool(name="one", input_schema={})], next_cursor="next")
         assert cursor == "next"
         return ListToolsResult(tools=[Tool(name="two", input_schema={})])
 
@@ -52,9 +50,7 @@ class TestClient:
             await asyncio.sleep(10)
         if name == "error":
             raise ValueError("private value")
-        return CallToolResult(
-            content=[TextContent(type="text", text=str(args["value"]))]
-        )
+        return CallToolResult(content=[TextContent(type="text", text=str(args["value"]))])
 
 
 async def test_pool(tmp_path: object, caplog: pytest.LogCaptureFixture) -> None:
@@ -81,10 +77,7 @@ async def test_pool(tmp_path: object, caplog: pytest.LogCaptureFixture) -> None:
             closed.append(config.name)
 
     names = ("first", "healthy", "failed", "slowopen", "slow", "error")
-    servers = tuple(
-        StdioServer(name, name, "node", (), {}, frozenset({"one", "missing"}))
-        for name in names
-    )
+    servers = tuple(StdioServer(name, name, "node", (), {}, frozenset({"one", "missing"})) for name in names)
     caplog.set_level("INFO")
     async with Pool(
         GatewayConfig(servers),

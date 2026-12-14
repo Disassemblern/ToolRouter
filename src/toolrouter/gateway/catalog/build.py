@@ -1,13 +1,12 @@
 from mcp.types import Tool
+
 from toolrouter.shared.catalog import ServerRecord, ToolRecord
 from toolrouter.shared.ids import is_valid_tool_id, tool_id
 
 from ..config.model import ServerConfig
 
 
-def build_server(
-    config: ServerConfig, tools: list[Tool]
-) -> tuple[ServerRecord, list[str]]:
+def build_server(config: ServerConfig, tools: list[Tool]) -> tuple[ServerRecord, list[str]]:
     records = []
     skipped = []
     seen = set()
@@ -28,13 +27,9 @@ def build_server(
                     name=tool.name,
                     description=tool.description or "No description.",
                     input_schema=(
-                        tool.input_schema
-                        if tool.input_schema is not None
-                        else {"type": "object", "properties": {}}
+                        tool.input_schema if tool.input_schema is not None else {"type": "object", "properties": {}}
                     ),
-                    read_only=tool.annotations.read_only_hint
-                    if tool.annotations
-                    else None,
+                    read_only=tool.annotations.read_only_hint if tool.annotations else None,
                 )
             )
     return ServerRecord(config.name, config.description, tuple(records)), skipped

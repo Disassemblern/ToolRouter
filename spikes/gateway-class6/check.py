@@ -25,7 +25,7 @@ async def check_hello(label: str, target: MCPServer | StdioServerParameters) -> 
 
 async def check_filesystem(npx_script: str) -> None:
     sandbox = str(HERE / "sandbox")
-    npm_cache = os.environ.get("npm_config_cache", str(HERE / ".npm-cache"))
+    npm_cache = os.environ.get("npm_config_cache", str(HERE / ".npm-cache"))  # noqa: SIM112 - npm sets this lowercase.
     target = StdioServerParameters(
         command="node",
         args=[

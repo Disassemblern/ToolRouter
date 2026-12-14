@@ -43,23 +43,23 @@ In MCP Inspector choose **Streamable HTTP**, connect to `http://127.0.0.1:8765/m
 
 Add `--log-file requests.jsonl` to append one JSON record per search or call in the working directory. Search lines include timings and ranking scores. Call lines include the argument names. Use `--no-context` for query-only ranking or `--free-context` for a single background field.
 
-## Check this gateway branch on its own
+## Check the gateway locally
 
-The team CLI can register both commands with `toolrouter.gateway.cli.register_commands(subcommands)` and dispatch through `args.func(args)`. Until the team packages are available, the gateway tests use the shared contract fixtures. From the repo root in PowerShell:
+From the repository root, install the locked dependencies and run the test suite:
 
-```powershell
-$env:PYTHONPATH = "src;spikes/gateway-class10/contracts"
-uv run --no-project --python 3.12 --with mcp==2.3.0 --with pytest --with coverage python -m coverage run --branch --source=src/toolrouter/gateway -m pytest --import-mode=importlib -o 'python_files=*_test.py' src/toolrouter/gateway
-uv run --no-project --python 3.12 --with coverage python -m coverage report --omit='*_test.py' --fail-under=100
+```sh
+uv sync --locked
+uv run pytest
 ```
 
-For a local passthrough session, replace `settings.json` with a config for an installed upstream server:
+With a local server config, use the root CLI:
 
-```powershell
-uv run --no-project --python 3.12 --with mcp==2.3.0 python -m toolrouter.gateway serve --config settings.json --mode passthrough --transport http
+```sh
+uv run toolrouter catalog dump --config settings.json --out catalog.json
+uv run toolrouter serve --config settings.json --mode passthrough --transport http
 ```
 
-Router mode imports the team's classifier factory. The gateway tests inject a fixed ranking to exercise search and forwarding independently.
+The config expands `${NAME}` in stdio arguments, environment values and HTTP URLs. Set `TOOLROUTER_SANDBOX` to an absolute path for configs that use it, or add `--env-file .env` immediately after `uv run`. Router mode needs the classifier package's `create_classifier` factory.
 
 ## Gateway test report
 

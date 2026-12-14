@@ -50,9 +50,7 @@ async def check_notifications() -> None:
         if message.method == "notifications/tools/list_changed":
             changed.set()
 
-    target = StdioServerParameters(
-        command=sys.executable, args=[str(HERE / "server.py")]
-    )
+    target = StdioServerParameters(command=sys.executable, args=[str(HERE / "server.py")])
     async with Client(target, mode="legacy", message_handler=message_handler) as client:
         try:
             async with client.listen(tools_list_changed=True):
@@ -75,9 +73,7 @@ async def main(url: str | None = None) -> None:
     async with asyncio.timeout(90):
         async with Client(server) as client:
             await check_tools(client, "In memory")
-        target = StdioServerParameters(
-            command=sys.executable, args=[str(HERE / "server.py")]
-        )
+        target = StdioServerParameters(command=sys.executable, args=[str(HERE / "server.py")])
         async with Client(target) as client:
             await check_tools(client, "Stdio")
         if url:

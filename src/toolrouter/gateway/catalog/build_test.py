@@ -22,9 +22,7 @@ def test_build_server() -> None:
                 description="Write a file",
                 annotations=ToolAnnotations(read_only_hint=False),
             ),
-            Tool(name="legacy", input_schema=empty).model_copy(
-                update={"input_schema": None}
-            ),
+            Tool(name="legacy", input_schema=empty).model_copy(update={"input_schema": None}),
             Tool(name="read", input_schema=empty),
             Tool(name="has.dot", input_schema=empty),
             Tool(name="disabled", input_schema=empty),

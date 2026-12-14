@@ -13,9 +13,7 @@ def error(message: str, stats: dict[str, Any] | None = None) -> CallToolResult:
 
 
 def search_result(tools: list[dict[str, Any]], stats: dict[str, Any]) -> CallToolResult:
-    visible = [
-        {key: value for key, value in tool.items() if key != "score"} for tool in tools
-    ]
+    visible = [{key: value for key, value in tool.items() if key != "score"} for tool in tools]
     return CallToolResult(
         content=[TextContent(type="text", text=json.dumps({"tools": visible}))],
         structured_content={"tools": tools, "stats": stats},

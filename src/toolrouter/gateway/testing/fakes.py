@@ -1,4 +1,5 @@
 from mcp.server import MCPServer
+
 from toolrouter.shared.catalog import Catalog
 from toolrouter.shared.ranking import ClassifierError, Ranking, SearchRequest
 
