@@ -3,6 +3,7 @@
 import os
 from typing import Literal
 
+from toolrouter.classifier.jev.classifier import JevClassifier
 from toolrouter.classifier.keyword.classifier import KeywordClassifier
 from toolrouter.shared.ranking import Classifier
 
@@ -12,8 +13,8 @@ def create_classifier(name: Literal["jev", "keyword"]) -> Classifier:
     if name == "keyword":
         return KeywordClassifier()
     if name == "jev":
-        if not os.environ.get("TYPESAFE_API_KEY"):
+        key = os.environ.get("TYPESAFE_API_KEY")
+        if not key:
             raise ValueError("TYPESAFE_API_KEY is not set")
-        # The Jev classifier itself arrives in class 11.
-        raise NotImplementedError("the Jev classifier is not built yet")
+        return JevClassifier(key)
     raise ValueError(f"unknown classifier {name!r}")
